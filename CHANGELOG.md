@@ -4,6 +4,12 @@ All notable changes to Active Storage Dashboard will be documented in this file.
 
 ## [Unreleased]
 ### Security
+- Blob downloads no longer serve stored files with a caller-chosen inline disposition. HTML, SVG
+  and other types Active Storage treats as unsafe are sent as `application/octet-stream`
+  attachments, only Active Storage's inline-safe types are shown inline, and every download carries
+  `Content-Security-Policy: sandbox`. Previously an uploaded HTML or SVG file opened at
+  `/blobs/:id/download/inline` ran as script on the dashboard's origin, in the signed-in admin's
+  session.
 - Documented the gem's exposure to **CVE-2026-66066** (arbitrary file read / RCE via libvips
   "unfuzzed" loaders in Active Storage variant processing). The gem does not contain the
   vulnerability and cannot fix it, but its `reanalyze` and `regenerate_variants` tasks and its
